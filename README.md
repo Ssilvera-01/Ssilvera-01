@@ -27,6 +27,7 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 Participé como practicante de Ingeniería Electrónica en un equipo interdisciplinario del proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios, en el Cubo de Innovación CHEC. Mi aporte fue la plataforma de datos completa, desde la recepción de las mediciones hasta su visualización:
 - Desarrollé el gemelo digital y el dashboard para el análisis y la visualización de los datos del edificio.
 - Desplegué la plataforma en un servidor edge con Docker: ingesta asíncrona en Python de las mediciones que llegan por MQTT con TLS, almacenamiento en PostgreSQL + TimescaleDB y API en FastAPI.
+- Desarrollé uno de los nodos de medición con ESP32, que publica sus datos por MQTT con TLS.
 - Hice el tratamiento de los datos: validación y limpieza, un sensor virtual de irradiancia y el cálculo de confort térmico (PMV/PPD, ASHRAE 55).
 
 ### Pure Fruits · Desarrollo de sistema de gestión · 2026
