@@ -57,4 +57,4 @@ Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la
 ## Contacto
 
 - LinkedIn: _pendiente_
-- Correo: _pendiente_
+- Correo: [silveravallejo2301@gmail.com](mailto:silveravallejo2301@gmail.com)
