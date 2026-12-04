@@ -1,16 +1,60 @@
-## Hi there 👋
+# Santiago Silvera Vallejo
 
-<!--
-**Ssilvera-01/Ssilvera-01** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Ingeniero Electrónico · Backend Python y datos · IoT · Machine Learning**
+Universidad Autónoma de Manizales (UAM) · Colombia · Disponible para trabajo remoto
 
-Here are some ideas to get you started:
+Construyo sistemas completos que llevan el dato desde el sensor o la fuente hasta un software en producción: APIs asíncronas, bases de datos de series de tiempo, despliegue con contenedores y modelos de machine learning servidos por API.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## Stack
+
+| Área | Herramientas |
+| :-- | :-- |
+| Backend | Python (asyncio), FastAPI, SQLAlchemy 2, Pydantic, Alembic, APIs REST, JWT y control de acceso por roles |
+| Datos | PostgreSQL, TimescaleDB, SQL, pandas, ETL, series de tiempo |
+| ML / DL | PyTorch, scikit-learn, Keras, XGBoost, LightGBM, pronóstico de demanda |
+| Frontend | Vue 3, TypeScript, Vite, Tailwind |
+| IoT | ESP32, MQTT con TLS, Node-RED |
+| DevOps | Docker Compose, GitHub Actions, Caddy, Linux, pytest |
+| Desarrollo con IA | Claude Code y agentes de IA, con revisión, pruebas y CI |
+
+---
+
+## Experiencia
+
+### CHEC (Grupo EPM) · Práctica empresarial · 2026
+Telemetría IoT en tiempo real para el Cubo de Innovación CHEC, dentro de un proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios.
+- Nodos ESP32 que envían mediciones por MQTT con TLS a un servidor edge.
+- Ingesta asíncrona en Python hacia PostgreSQL + TimescaleDB y API en FastAPI, todo en Docker.
+- Sensor virtual de irradiancia y cálculo de confort térmico (PMV/PPD, ASHRAE 55).
+- Entrega de un gemelo digital para el análisis y la visualización de los datos.
+
+### Pure Fruits · Desarrollo de sistema de gestión · 2026
+Sistema interno de gestión para una empresa colombiana de pulpas de fruta.
+- Backend en FastAPI y PostgreSQL con autenticación JWT, roles y permisos por módulo.
+- Módulos de producción, inventario de planta, calidad, trazabilidad de lotes con QR, CRM y ventas.
+- Integración con la API del software contable Alegra, con sincronización programada.
+- Pronóstico de demanda por producto, comparando modelos estadísticos y de machine learning y sirviendo el mejor de cada uno por API.
+- Más de 500 pruebas automatizadas e integración continua con GitHub Actions.
+
+### Vortex · Plataforma SaaS · 2026
+Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la industria de alimentos. Equipo de tres desarrolladores.
+- Desarrollo del frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas y manejo de sesión.
+- Trabajo con tickets, pull requests revisados y CI.
+
+---
+
+## Proyectos académicos
+
+- **Desagregación de cargas eléctricas (NILM) con deep learning.** Red híbrida CNN-LSTM en PyTorch que estima el consumo de hasta 12 electrodomésticos a partir de la medición total de una vivienda (dataset ECO). Grupo de Investigación en Automática, UAM.
+- **Inspección de calidad con visión artificial.** Banda transportadora que clasifica productos con YOLOv4-tiny y los descarta automáticamente; control con ESP32, MQTT y Node-RED.
+- **Ponencia de semillero, RREDSI 2026.** Evaluación de confort térmico e irradiancia mediante IoT. Semillero de Energías Renovables, UAM.
+- **Red IoT segura.** Mosquitto con TLS, PostgreSQL y un dashboard en Streamlit sobre Raspberry Pi y Docker.
+
+---
+
+## Contacto
+
+- LinkedIn: _pendiente_
+- Correo: _pendiente_
