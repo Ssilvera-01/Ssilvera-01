@@ -24,11 +24,11 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 ## Experiencia
 
 ### CHEC (Grupo EPM) · Práctica empresarial · 2026
-Telemetría IoT en tiempo real para el Cubo de Innovación CHEC, dentro de un proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios.
-- Nodos ESP32 que envían mediciones por MQTT con TLS a un servidor edge.
-- Ingesta asíncrona en Python hacia PostgreSQL + TimescaleDB y API en FastAPI, todo en Docker.
-- Sensor virtual de irradiancia y cálculo de confort térmico (PMV/PPD, ASHRAE 55).
-- Entrega de un gemelo digital para el análisis y la visualización de los datos.
+Participé como practicante de Ingeniería Electrónica en un equipo interdisciplinario del proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios, en el Cubo de Innovación CHEC. Mi aporte fue la telemetría IoT y el procesamiento de datos:
+- Configuré nodos ESP32 que envían mediciones por MQTT con TLS a un servidor edge.
+- Desarrollé la ingesta asíncrona en Python hacia PostgreSQL + TimescaleDB y la API en FastAPI, todo en Docker.
+- Implementé un sensor virtual de irradiancia y el cálculo de confort térmico (PMV/PPD, ASHRAE 55).
+- Construí el gemelo digital para el análisis y la visualización de los datos.
 
 ### Pure Fruits · Desarrollo de sistema de gestión · 2026
 Sistema interno de gestión para una empresa colombiana de pulpas de fruta.
