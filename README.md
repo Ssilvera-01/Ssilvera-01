@@ -24,11 +24,10 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 ## Experiencia
 
 ### CHEC (Grupo EPM) · Práctica empresarial · 2026
-Participé como practicante de Ingeniería Electrónica en un equipo interdisciplinario del proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios, en el Cubo de Innovación CHEC. Mi aporte fue la telemetría IoT y el procesamiento de datos:
-- Configuré nodos ESP32 que envían mediciones por MQTT con TLS a un servidor edge.
-- Desarrollé la ingesta asíncrona en Python hacia PostgreSQL + TimescaleDB y la API en FastAPI, todo en Docker.
-- Implementé un sensor virtual de irradiancia y el cálculo de confort térmico (PMV/PPD, ASHRAE 55).
-- Construí el gemelo digital para el análisis y la visualización de los datos.
+Participé como practicante de Ingeniería Electrónica en un equipo interdisciplinario del proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios, en el Cubo de Innovación CHEC. Mi aporte fue la plataforma de datos completa, desde la recepción de las mediciones hasta su visualización:
+- Desarrollé el gemelo digital y el dashboard para el análisis y la visualización de los datos del edificio.
+- Desplegué la plataforma en un servidor edge con Docker: ingesta asíncrona en Python de las mediciones que llegan por MQTT con TLS, almacenamiento en PostgreSQL + TimescaleDB y API en FastAPI.
+- Hice el tratamiento de los datos: validación y limpieza, un sensor virtual de irradiancia y el cálculo de confort térmico (PMV/PPD, ASHRAE 55).
 
 ### Pure Fruits · Desarrollo de sistema de gestión · 2026
 Sistema interno de gestión para una empresa colombiana de pulpas de fruta.
