@@ -67,6 +67,7 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 - **Inspección de calidad con visión artificial (capstone, equipo de 4).** Banda transportadora que clasifica cajas en línea con un modelo de visión entrenado en un dataset propio de unas 1.200 imágenes y 4 clases, y expulsa las defectuosas con un servomotor. Control con ESP32, comunicación MQTT y dashboard en Node-RED con tasa de rechazo, registro de eventos y parada de emergencia. Resultado: 93,3 % de acierto en cajas buenas, 90 % en defectuosas y 100 % de expulsiones correctas. Desarrollado con Scrum en 8 sprints.
 
   <img src="assets/vision-banda.jpg" alt="Banda transportadora con inspección por visión artificial" width="460">
+
 - **Ponencia de semillero, RREDSI 2026.** Evaluación de confort térmico e irradiancia mediante IoT. Semillero de Energías Renovables, UAM.
 
 ---
