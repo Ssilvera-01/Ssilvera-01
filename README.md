@@ -32,7 +32,7 @@ Participé como practicante de Ingeniería Electrónica en un equipo interdiscip
 - Desarrollé uno de los tres nodos de medición con ESP32 (temperatura, humedad, presión e iluminancia, con globo negro para temperatura radiante).
 - Hice el tratamiento y análisis de los datos: validación y limpieza, sensor virtual de irradiancia, confort térmico (PMV/PPD, ASHRAE 55) y Performance Ratio diario de los sistemas fotovoltaicos de teja y pérgola.
 
-![Arquitectura de la telemetría con procesamiento en el borde](assets/chec-arquitectura.jpg)
+![Arquitectura de la telemetría con procesamiento en el borde](assets/chec-arquitectura.png)
 
 ![Gemelo digital y monitoreo bioclimático del Cubo de Innovación CHEC](assets/chec-gemelo-digital.png)
 
