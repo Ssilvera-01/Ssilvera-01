@@ -30,6 +30,8 @@ Participé como practicante de Ingeniería Electrónica en un equipo interdiscip
 - Desarrollé uno de los nodos de medición con ESP32, que publica sus datos por MQTT con TLS.
 - Hice el tratamiento de los datos: validación y limpieza, un sensor virtual de irradiancia y el cálculo de confort térmico (PMV/PPD, ASHRAE 55).
 
+![Gemelo digital del Cubo de Innovación CHEC](assets/chec-gemelo-digital.png)
+
 ### Pure Fruits · Desarrollo de sistema de gestión · 2026
 Sistema interno de gestión para una empresa colombiana de pulpas de fruta.
 - Backend en FastAPI y PostgreSQL con autenticación JWT, roles y permisos por módulo.
