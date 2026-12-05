@@ -5,6 +5,8 @@ Universidad Autónoma de Manizales (UAM) · Colombia · Disponible para trabajo 
 
 Construyo sistemas completos que llevan el dato desde el sensor o la fuente hasta un software en producción: APIs asíncronas, bases de datos de series de tiempo, despliegue con contenedores y modelos de machine learning servidos por API.
 
+**Busco:** roles de backend Python, datos / machine learning o IoT, preferiblemente remotos.
+
 ---
 
 ## Stack
@@ -41,7 +43,7 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta.
 - Pronóstico de demanda por producto, comparando modelos estadísticos y de machine learning y sirviendo el mejor de cada uno por API.
 - Más de 500 pruebas automatizadas e integración continua con GitHub Actions.
 
-### Vortex · Plataforma SaaS · 2026
+### Ternia · Plataforma SaaS · 2026
 Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la industria de alimentos. Equipo de tres desarrolladores.
 - Desarrollo del frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas y manejo de sesión.
 - Trabajo con tickets, pull requests revisados y CI.
@@ -54,6 +56,13 @@ Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la
 - **Inspección de calidad con visión artificial.** Banda transportadora que clasifica productos con YOLOv4-tiny y los descarta automáticamente; control con ESP32, MQTT y Node-RED.
 - **Ponencia de semillero, RREDSI 2026.** Evaluación de confort térmico e irradiancia mediante IoT. Semillero de Energías Renovables, UAM.
 - **Red IoT segura.** Mosquitto con TLS, PostgreSQL y un dashboard en Streamlit sobre Raspberry Pi y Docker.
+
+---
+
+## Formación
+
+- **Ingeniero Electrónico** · Universidad Autónoma de Manizales (UAM) · 2026
+- **Idiomas:** español nativo · inglés B1 (MCER), certificado por la UAM
 
 ---
 
