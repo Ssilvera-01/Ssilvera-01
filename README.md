@@ -5,7 +5,7 @@ Universidad Autónoma de Manizales (UAM) · Colombia · Disponible para trabajo 
 
 Construyo sistemas completos que llevan el dato desde el sensor o la fuente hasta un software en producción: APIs asíncronas, bases de datos de series de tiempo, despliegue con contenedores y modelos de machine learning servidos por API.
 
-**Busco:** roles de backend Python, datos / machine learning o IoT, preferiblemente remotos.
+**Busco:** roles de backend Python, datos / machine learning o IoT, preferiblemente remotos-hibridos.
 
 ---
 
