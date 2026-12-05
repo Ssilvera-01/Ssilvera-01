@@ -46,7 +46,7 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 - Módulo de planta: bodega de fruta e insumos con consumo FIFO, procesos de despulpado, mezcla y cocción con rendimiento L/kg por fruta y proveedor, y conteo de empaque diario que genera los lotes.
 - Trazabilidad INVIMA: lote por producto con vencimiento automático, código QR y portal público del lote.
 - Integración con la API del software contable Alegra (productos, proveedores, facturas y ajustes de inventario), con sincronización programada.
-- Pronóstico de demanda por producto, comparando modelos estadísticos y de machine learning y sirviendo el mejor de cada uno por API.
+- Pronóstico de demanda por producto: comparación de modelos estadísticos y de machine learning (AutoARIMA, Croston, Prophet, XGBoost, LightGBM) para elegir el mejor de cada producto, y panel de producción que sugiere cuánto producir con semáforo de stock. Los modelos están en validación.
 - CRM, catálogo en PDF y dashboard de ventas con metas por vendedor.
 - Más de 500 pruebas automatizadas e integración continua con GitHub Actions.
 
