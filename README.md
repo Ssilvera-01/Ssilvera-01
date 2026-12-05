@@ -60,11 +60,17 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 | :--: | :--: |
 | <img src="assets/pf-ventas.png" alt="Dashboard de ventas con metas por vendedor" width="340"> | <img src="assets/pf-inventario.png" alt="Inventario general sincronizado con Alegra" width="460"> |
 
+### Ternia · Cofundador y CTO · Sep 2026 – actual
+Empresa de desarrollo de software e IoT para automatizar procesos de la industria de alimentos. Fundé la empresa, definí la visión y el primer producto, y conformé el equipo de socios.
+- **Lista**, primer producto: plataforma SaaS multi-tenant para la documentación e inocuidad que exige el INVIMA. Avance cercano al 90 %, con lanzamiento previsto en diciembre de 2026.
+- Desarrollo del frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas con validación de NIT y sesión sincronizada entre pestañas.
+- Flujo de trabajo en equipo con tickets, pull requests revisados e integración continua.
+- Validación comercial con consultorías y empresas del sector de alimentos para conseguir los primeros usuarios.
+
 ---
 
 ## Proyectos
 
-- **Ternia · plataforma SaaS en desarrollo (sep 2026 – actual).** Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la industria de alimentos, construida en un equipo de tres. Desarrollé el frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas y manejo de sesión. Trabajo con tickets, pull requests revisados y CI.
 - **Desagregación de cargas eléctricas (NILM) con deep learning.** Proyecto de investigación del Grupo de Automática de la UAM. Red híbrida CNN-LSTM multi-salida en PyTorch que estima, a partir de la medición total de una vivienda, el consumo de 12 electrodomésticos a la vez (dataset ECO). Construí el pipeline completo: ETL de las señales a 1 Hz, cálculo de la potencia reactiva a partir de armónicos, fases y frecuencia, almacenamiento en Parquet y generación de ventanas *on-the-fly* durante el entrenamiento. Partí de un modelo base Seq2Point (CNN) para una sola carga y lo extendí a la arquitectura híbrida con dos ramas, una profunda (Conv1D + LSTM) para patrones locales y otra superficial (LSTM) para la vista global. Resultado: F1 entre 0,85 y 0,98 en 8 de las 12 cargas, con MAE de 2 a 4 W. Las cargas esporádicas (hervidor, estufa) no se detectan por desbalance de datos y quedan como línea de mejora.
 
   <img src="assets/nilm-modelo.png" alt="Pipeline, modelo HybridCNNLSTM y resultados por carga" width="100%">
