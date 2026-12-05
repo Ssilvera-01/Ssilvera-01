@@ -50,19 +50,17 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 - CRM, catálogo en PDF y dashboard de ventas con metas por vendedor.
 - Más de 500 pruebas automatizadas e integración continua con GitHub Actions.
 
+![Arquitectura del sistema de gestión de planta](assets/pf-arquitectura.png)
+
 | Bodega y procesos de planta | Lotes y trazabilidad INVIMA |
 | :--: | :--: |
 | ![Bodega](assets/pf-bodega.png) <br> ![Procesos de planta](assets/pf-procesos.png) | ![Lotes y trazabilidad](assets/pf-trazabilidad.png) |
 
-### Ternia · Desarrollador frontend · Sep 2026 – actual
-Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la industria de alimentos. Equipo de tres desarrolladores.
-- Desarrollo del frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas y manejo de sesión.
-- Trabajo con tickets, pull requests revisados y CI.
-
 ---
 
-## Proyectos académicos
+## Proyectos
 
+- **Ternia · plataforma SaaS en desarrollo (sep 2026 – actual).** Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la industria de alimentos, construida en un equipo de tres. Desarrollé el frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas y manejo de sesión. Trabajo con tickets, pull requests revisados y CI.
 - **Desagregación de cargas eléctricas (NILM) con deep learning.** Red híbrida CNN-LSTM multi-salida en PyTorch que estima el consumo de 12 electrodomésticos a partir de la medición total de una vivienda (dataset ECO). Construí el pipeline completo: ETL de las señales a 1 Hz, cálculo de potencia reactiva, almacenamiento en Parquet y generación de ventanas *on-the-fly* durante el entrenamiento. Resultado: F1 entre 0,85 y 0,98 en 8 de las 12 cargas (nevera 0,94, TV 0,98) con MAE de 2 a 4 W; las cargas esporádicas (hervidor, estufa) quedan como línea de mejora por desbalance de datos. Grupo de Investigación en Automática, UAM.
 - **Inspección de calidad con visión artificial.** Banda transportadora que clasifica productos con YOLOv4-tiny y los descarta automáticamente; control con ESP32, MQTT y Node-RED.
 - **Ponencia de semillero, RREDSI 2026.** Evaluación de confort térmico e irradiancia mediante IoT. Semillero de Energías Renovables, UAM.
