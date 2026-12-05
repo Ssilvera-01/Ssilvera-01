@@ -40,15 +40,21 @@ Participé como practicante de Ingeniería Electrónica en un equipo interdiscip
 | :--: | :--: |
 | ![Nodo de medición](assets/chec-nodo-esp32.jpg) | ![Eficiencia fotovoltaica](assets/chec-fotovoltaica.png) |
 
-### Pure Fruits · Desarrollo de sistema de gestión · 2026
-Sistema interno de gestión para una empresa colombiana de pulpas de fruta.
-- Backend en FastAPI y PostgreSQL con autenticación JWT, roles y permisos por módulo.
-- Módulos de producción, inventario de planta, calidad, trazabilidad de lotes con QR, CRM y ventas.
-- Integración con la API del software contable Alegra, con sincronización programada.
+### Pure Fruits · Desarrollador full-stack · May 2026 – actual
+Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Versión 0.1, en etapa de pruebas antes de salir a producción.
+- Backend en FastAPI y PostgreSQL con autenticación JWT, roles y permisos por módulo para cada usuario.
+- Módulo de planta: bodega de fruta e insumos con consumo FIFO, procesos de despulpado, mezcla y cocción con rendimiento L/kg por fruta y proveedor, y conteo de empaque diario que genera los lotes.
+- Trazabilidad INVIMA: lote por producto con vencimiento automático, código QR y portal público del lote.
+- Integración con la API del software contable Alegra (productos, proveedores, facturas y ajustes de inventario), con sincronización programada.
 - Pronóstico de demanda por producto, comparando modelos estadísticos y de machine learning y sirviendo el mejor de cada uno por API.
+- CRM, catálogo en PDF y dashboard de ventas con metas por vendedor.
 - Más de 500 pruebas automatizadas e integración continua con GitHub Actions.
 
-### Ternia · Plataforma SaaS · 2026
+| Bodega y procesos de planta | Lotes y trazabilidad INVIMA |
+| :--: | :--: |
+| ![Bodega](assets/pf-bodega.png) <br> ![Procesos de planta](assets/pf-procesos.png) | ![Lotes y trazabilidad](assets/pf-trazabilidad.png) |
+
+### Ternia · Desarrollador frontend · Sep 2026 – actual
 Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la industria de alimentos. Equipo de tres desarrolladores.
 - Desarrollo del frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas y manejo de sesión.
 - Trabajo con tickets, pull requests revisados y CI.
