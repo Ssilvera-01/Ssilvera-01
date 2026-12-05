@@ -12,9 +12,9 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 | Área | Herramientas |
 | :-- | :-- |
 | Backend | Python (asyncio), FastAPI, SQLAlchemy 2, Pydantic, Alembic, APIs REST, JWT y control de acceso por roles |
-| Datos | PostgreSQL, TimescaleDB, SQL, pandas, ETL, series de tiempo |
+| Datos | PostgreSQL, TimescaleDB, SQL, pandas, Parquet, ETL, series de tiempo |
 | ML / DL | PyTorch, scikit-learn, Keras, XGBoost, LightGBM, pronóstico de demanda |
-| Frontend | Vue 3, TypeScript, Vite, Tailwind |
+| Frontend | Vue 3, TypeScript, Pinia, Apache ECharts, Vite, Tailwind, WebSockets |
 | IoT | ESP32, MQTT con TLS, Node-RED |
 | DevOps | Docker Compose, GitHub Actions, Caddy, Linux, pytest |
 | Desarrollo con IA | Claude Code y agentes de IA, con revisión, pruebas y CI |
@@ -25,7 +25,8 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 
 ### CHEC (Grupo EPM) · Práctica empresarial · 2026
 Participé como practicante de Ingeniería Electrónica en un equipo interdisciplinario del proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios, en el Cubo de Innovación CHEC. Mi aporte fue la plataforma de datos completa, desde la recepción de las mediciones hasta su visualización:
-- Desarrollé el gemelo digital y el dashboard para el análisis y la visualización de los datos del edificio.
+- Desarrollé el gemelo digital y el dashboard (Vue 3, Pinia, Apache ECharts), con actualización en tiempo real por WebSockets y patrón Device Shadow en PostgreSQL (JSONB).
+- Optimicé la plataforma para un servidor edge de 4 GB de RAM: downsampling LTTB de las series históricas y watchdog para recuperación automática de los servicios.
 - Desplegué la plataforma en un servidor edge con Docker: ingesta asíncrona en Python de las mediciones que llegan por MQTT con TLS, almacenamiento en PostgreSQL + TimescaleDB y API en FastAPI.
 - Desarrollé uno de los nodos de medición con ESP32, que publica sus datos por MQTT con TLS.
 - Hice el tratamiento de los datos: validación y limpieza, un sensor virtual de irradiancia y el cálculo de confort térmico (PMV/PPD, ASHRAE 55).
@@ -49,7 +50,7 @@ Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la
 
 ## Proyectos académicos
 
-- **Desagregación de cargas eléctricas (NILM) con deep learning.** Red híbrida CNN-LSTM en PyTorch que estima el consumo de hasta 12 electrodomésticos a partir de la medición total de una vivienda (dataset ECO). Grupo de Investigación en Automática, UAM.
+- **Desagregación de cargas eléctricas (NILM) con deep learning.** Red híbrida CNN-LSTM multi-salida en PyTorch que estima el consumo de 12 electrodomésticos a partir de la medición total de una vivienda (dataset ECO). Construí el pipeline completo: ETL de las señales a 1 Hz, cálculo de potencia reactiva, almacenamiento en Parquet y generación de ventanas *on-the-fly* durante el entrenamiento. Resultado: F1 entre 0,85 y 0,98 en 8 de las 12 cargas (nevera 0,94, TV 0,98) con MAE de 2 a 4 W; las cargas esporádicas (hervidor, estufa) quedan como línea de mejora por desbalance de datos. Grupo de Investigación en Automática, UAM.
 - **Inspección de calidad con visión artificial.** Banda transportadora que clasifica productos con YOLOv4-tiny y los descarta automáticamente; control con ESP32, MQTT y Node-RED.
 - **Ponencia de semillero, RREDSI 2026.** Evaluación de confort térmico e irradiancia mediante IoT. Semillero de Energías Renovables, UAM.
 - **Red IoT segura.** Mosquitto con TLS, PostgreSQL y un dashboard en Streamlit sobre Raspberry Pi y Docker.
