@@ -56,6 +56,8 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 | :--: | :--: |
 | ![Bodega](assets/pf-bodega.png) <br> ![Procesos de planta](assets/pf-procesos.png) | ![Lotes y trazabilidad](assets/pf-trazabilidad.png) |
 
+<p align="center"><img src="assets/pf-ventas.png" alt="Dashboard de ventas con metas por vendedor" width="460"><br><em>Dashboard de ventas: metas del período, clientes inactivos y negociaciones estancadas</em></p>
+
 ---
 
 ## Proyectos
