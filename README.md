@@ -45,7 +45,7 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 - Backend en FastAPI y PostgreSQL con autenticación JWT, roles y permisos por módulo para cada usuario.
 - Módulo de planta: bodega de fruta e insumos con consumo FIFO, procesos de despulpado, mezcla y cocción con rendimiento L/kg por fruta y proveedor, y conteo de empaque diario que genera los lotes.
 - Trazabilidad INVIMA: lote por producto con vencimiento automático, código QR y portal público del lote.
-- Integración con la API del software contable Alegra (productos, proveedores, facturas y ajustes de inventario), con sincronización programada.
+- Sincronización bidireccional con el software contable Alegra por su API: el inventario, los precios, los clientes y los proveedores se leen de Alegra, y la producción registrada en planta se publica de vuelta como ajuste de inventario, con reintento idempotente.
 - Pronóstico de demanda por producto: comparación de modelos estadísticos y de machine learning (AutoARIMA, Croston, Prophet, XGBoost, LightGBM) para elegir el mejor de cada producto, y panel de producción que sugiere cuánto producir con semáforo de stock. Los modelos están en validación.
 - CRM, catálogo en PDF y dashboard de ventas con metas por vendedor.
 - Más de 500 pruebas automatizadas e integración continua con GitHub Actions.
@@ -56,7 +56,9 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 | :--: | :--: |
 | ![Bodega](assets/pf-bodega.png) <br> ![Procesos de planta](assets/pf-procesos.png) | ![Lotes y trazabilidad](assets/pf-trazabilidad.png) |
 
-<p align="center"><img src="assets/pf-ventas.png" alt="Dashboard de ventas con metas por vendedor" width="460"><br><em>Dashboard de ventas: metas del período, clientes inactivos y negociaciones estancadas</em></p>
+| Dashboard de ventas y metas | Inventario sincronizado con Alegra |
+| :--: | :--: |
+| <img src="assets/pf-ventas.png" alt="Dashboard de ventas con metas por vendedor" width="340"> | <img src="assets/pf-inventario.png" alt="Inventario general sincronizado con Alegra" width="460"> |
 
 ---
 
