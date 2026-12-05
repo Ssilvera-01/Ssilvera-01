@@ -78,7 +78,7 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
   | :--: | :--: |
   | <img src="assets/vision-banda.jpg" alt="Banda transportadora" width="420"> | <img src="assets/vision-inferencia.jpg" alt="Detección de cajas mal cerrada y correcta" width="260"> |
 
-- **Ponencia de semillero, RREDSI 2026.** Evaluación de confort térmico e irradiancia mediante IoT. Semillero de Energías Renovables, UAM.
+- **Ponencias de semillero: evaluación de confort térmico e irradiancia mediante IoT.** Presentada en el Encuentro Departamental de Semilleros de Investigación RREDSI Nodo Caldas (Manizales, mayo de 2026), de donde clasificó al XVI Encuentro Regional de Semilleros de Investigación RREDSI (Pereira, noviembre de 2026). Semillero de Energías Renovables, UAM.
 
 ---
 
