@@ -26,14 +26,17 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 ## Experiencia
 
 ### CHEC (Grupo EPM) · Práctica empresarial · 2026
-Participé como practicante de Ingeniería Electrónica en un equipo interdisciplinario del proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios, en el Cubo de Innovación CHEC. Mi aporte fue la plataforma de datos completa, desde la recepción de las mediciones hasta su visualización:
+Participé como practicante de Ingeniería Electrónica en un equipo interdisciplinario del proyecto de evaluación energética de tecnologías fotovoltaicas integradas a edificios, en el Cubo de Innovación CHEC. Mi aporte fue la plataforma de datos completa, desde la medición hasta la visualización:
 - Desarrollé el gemelo digital y el dashboard (Vue 3, Pinia, Apache ECharts), con actualización en tiempo real por WebSockets y patrón Device Shadow en PostgreSQL (JSONB).
-- Optimicé la plataforma para un servidor edge de 4 GB de RAM: downsampling LTTB de las series históricas y watchdog para recuperación automática de los servicios.
-- Desplegué la plataforma en un servidor edge con Docker: ingesta asíncrona en Python de las mediciones que llegan por MQTT con TLS, almacenamiento en PostgreSQL + TimescaleDB y API en FastAPI.
-- Desarrollé uno de los nodos de medición con ESP32, que publica sus datos por MQTT con TLS.
-- Hice el tratamiento de los datos: validación y limpieza, un sensor virtual de irradiancia y el cálculo de confort térmico (PMV/PPD, ASHRAE 55).
+- Desplegué la plataforma en un servidor edge de 4 GB de RAM con Docker: ingesta asíncrona en Python desde MQTT con TLS, PostgreSQL + TimescaleDB, API en FastAPI, downsampling LTTB de las series históricas y watchdog para recuperación automática.
+- Desarrollé uno de los nodos de medición con ESP32.
+- Hice el tratamiento y análisis de los datos: validación y limpieza, sensor virtual de irradiancia, confort térmico (PMV/PPD, ASHRAE 55) y Performance Ratio diario de los sistemas fotovoltaicos de teja y pérgola.
 
 ![Gemelo digital del Cubo de Innovación CHEC](assets/chec-gemelo-digital.png)
+
+| Confort térmico (ASHRAE 55) | Eficiencia fotovoltaica |
+| :--: | :--: |
+| ![Confort térmico](assets/chec-confort-termico.png) | ![Eficiencia fotovoltaica](assets/chec-fotovoltaica.png) |
 
 ### Pure Fruits · Desarrollo de sistema de gestión · 2026
 Sistema interno de gestión para una empresa colombiana de pulpas de fruta.
