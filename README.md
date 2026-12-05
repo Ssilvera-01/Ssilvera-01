@@ -64,9 +64,10 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 
 - **Ternia · plataforma SaaS en desarrollo (sep 2026 – actual).** Plataforma web multi-tenant para la gestión documental que exige el INVIMA a la industria de alimentos, construida en un equipo de tres. Desarrollé el frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas y manejo de sesión. Trabajo con tickets, pull requests revisados y CI.
 - **Desagregación de cargas eléctricas (NILM) con deep learning.** Red híbrida CNN-LSTM multi-salida en PyTorch que estima el consumo de 12 electrodomésticos a partir de la medición total de una vivienda (dataset ECO). Construí el pipeline completo: ETL de las señales a 1 Hz, cálculo de potencia reactiva, almacenamiento en Parquet y generación de ventanas *on-the-fly* durante el entrenamiento. Resultado: F1 entre 0,85 y 0,98 en 8 de las 12 cargas (nevera 0,94, TV 0,98) con MAE de 2 a 4 W; las cargas esporádicas (hervidor, estufa) quedan como línea de mejora por desbalance de datos. Grupo de Investigación en Automática, UAM.
-- **Inspección de calidad con visión artificial.** Banda transportadora que clasifica productos con YOLOv4-tiny y los descarta automáticamente; control con ESP32, MQTT y Node-RED.
+- **Inspección de calidad con visión artificial (capstone, equipo de 4).** Banda transportadora que clasifica cajas en línea con un modelo de visión entrenado en un dataset propio de unas 1.200 imágenes y 4 clases, y expulsa las defectuosas con un servomotor. Control con ESP32, comunicación MQTT y dashboard en Node-RED con tasa de rechazo, registro de eventos y parada de emergencia. Resultado: 93,3 % de acierto en cajas buenas, 90 % en defectuosas y 100 % de expulsiones correctas. Desarrollado con Scrum en 8 sprints.
+
+  <img src="assets/vision-banda.jpg" alt="Banda transportadora con inspección por visión artificial" width="460">
 - **Ponencia de semillero, RREDSI 2026.** Evaluación de confort térmico e irradiancia mediante IoT. Semillero de Energías Renovables, UAM.
-- **Red IoT segura.** Mosquitto con TLS, PostgreSQL y un dashboard en Streamlit sobre Raspberry Pi y Docker.
 
 ---
 
