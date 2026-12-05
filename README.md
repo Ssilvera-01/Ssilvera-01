@@ -60,13 +60,6 @@ Sistema interno de gestión para una empresa colombiana de pulpas de fruta. Vers
 | :--: | :--: |
 | <img src="assets/pf-ventas.png" alt="Dashboard de ventas con metas por vendedor" width="340"> | <img src="assets/pf-inventario.png" alt="Inventario general sincronizado con Alegra" width="460"> |
 
-### Ternia · Cofundador y CTO · Sep 2026 – actual
-Empresa de desarrollo de software e IoT para automatizar procesos de la industria de alimentos. Fundé la empresa, definí la visión y el primer producto, y conformé el equipo de socios.
-- **Lista**, primer producto: plataforma SaaS multi-tenant para la documentación e inocuidad que exige el INVIMA. Avance cercano al 90 %, con lanzamiento previsto en diciembre de 2026.
-- Desarrollo del frontend en Vue 3 + TypeScript sobre una API en FastAPI: autenticación con renovación de tokens, registro de empresas con validación de NIT y sesión sincronizada entre pestañas.
-- Flujo de trabajo en equipo con tickets, pull requests revisados e integración continua.
-- Validación comercial con consultorías y empresas del sector de alimentos para conseguir los primeros usuarios.
-
 ---
 
 ## Proyectos
