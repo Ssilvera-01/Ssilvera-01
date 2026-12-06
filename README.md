@@ -87,5 +87,5 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 
 ## Contacto
 
-- LinkedIn: _pendiente_
+- LinkedIn: [linkedin.com/in/santiago-silvera-vallejo](https://www.linkedin.com/in/santiago-silvera-vallejo)
 - Correo: [silveravallejo2301@gmail.com](mailto:silveravallejo2301@gmail.com)
