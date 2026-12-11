@@ -26,7 +26,7 @@ En el Cubo de Innovación CHEC, un equipo interdisciplinario evaluó si los pane
 - Calculé el confort térmico (ASHRAE 55), un sensor virtual de irradiancia y el rendimiento diario de los paneles.
 - Participé en el desarrollo de uno de los tres nodos de medición con ESP32.
 
-El frontend del dashboard lo hice en Vue, que no había usado antes. Lo fui aprendiendo mientras construía la plataforma; no soy experto en Vue, pero el gemelo digital quedó funcionando y en uso.
+El frontend del dashboard lo hice en Vue, que no había usado antes. Lo fui aprendiendo mientras construía la plataforma; no soy experto en Vue, pero el gemelo digital quedó funcionando.
 
 **Tecnologías:** Python · FastAPI · PostgreSQL / TimescaleDB · MQTT · Docker · ESP32 · Vue
 
