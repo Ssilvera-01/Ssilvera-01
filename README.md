@@ -131,7 +131,7 @@ Proyecto final de Sistemas Inteligentes, en equipo de 4: una banda transportador
 <summary><b>Detalle técnico</b></summary>
 
 - **Visión:** modelo YOLOv4-tiny con 4 clases (correcta, mal cerrada, abierta y mal etiquetada) corriendo en una tarjeta Ameba AMB82-Mini; en validación obtuvo mAP de 99,8 % y F1 de 0,99. El entrenamiento lo hizo un compañero.
-- **Comunicación:** la Ameba envía cada detección por UART al ESP32, que la combina con una votación ponderada en una ventana de tiempo antes de decidir, para que una lectura aislada no expulse una caja buena.
+- **Comunicación:** la Ameba envía cada detección por UART al ESP32, que decide si la caja se expulsa.
 - **Control:** el ESP32 maneja el motor de la banda y el servomotor expulsor, publica cada decisión por MQTT y recibe órdenes de parada y arranque desde Node-RED.
 - **Validación vs. operación:** la diferencia entre validación (99,8 %) y banda (90–93 %) viene del movimiento, el ángulo de entrada y la luz; la mejora sería entrenar con imágenes tomadas con la banda andando.
 
