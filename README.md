@@ -76,13 +76,17 @@ Lo más difícil no fue programar los módulos, sino que cada uno sirviera de ve
 
 ![Arquitectura del sistema de gestión de planta](assets/pf-arquitectura.png)
 
-| Bodega y procesos de planta | Lotes y trazabilidad INVIMA |
-| :--: | :--: |
-| ![Bodega](assets/pf-bodega.png) <br> ![Procesos de planta](assets/pf-procesos.png) | ![Lotes y trazabilidad](assets/pf-trazabilidad.png) |
+**Plan de producción:** inventario general sincronizado con Alegra y cantidad sugerida por producto.
 
-| Dashboard de ventas y metas | Inventario sincronizado con Alegra |
+![Plan de producción con inventario general](assets/pf-inventario.png)
+
+| Bodega | Procesos de planta |
 | :--: | :--: |
-| <img src="assets/pf-ventas.png" alt="Dashboard de ventas con metas por vendedor" width="340"> | <img src="assets/pf-inventario.png" alt="Inventario general sincronizado con Alegra" width="460"> |
+| ![Bodega con fruta, insumos y pulpa](assets/pf-bodega.png) | ![Proceso de despulpado con rendimiento y origen de la fruta](assets/pf-procesos.png) |
+
+**Lotes y trazabilidad:** cada lote tiene vencimiento y un QR que enlaza al portal INVIMA.
+
+![Lotes registrados con trazabilidad y QR](assets/pf-trazabilidad.png)
 
 ---
 
