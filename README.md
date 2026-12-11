@@ -2,8 +2,6 @@
 
 **Ingeniero Electrónico** · Datos, machine learning e IoT · Manizales, Colombia
 
-Me gusta construir sistemas completos: tomar un dato desde un sensor o una base de datos y llevarlo hasta una herramienta que alguien usa todos los días.
-
 Busco roles en datos, machine learning, IoT o desarrollo con Python, remotos o híbridos.
 
 ---
@@ -14,7 +12,6 @@ Busco roles en datos, machine learning, IoT o desarrollo con Python, remotos o h
 | :-- | :-- |
 | **Uso con soltura** | Python, pandas, SQL y PostgreSQL, machine learning y deep learning (PyTorch, scikit-learn), IoT (ESP32, C, MQTT, Node-RED), Docker, Linux, FastAPI |
 | **He trabajado con** | TimescaleDB, Vue 3, TypeScript, GitHub Actions, XGBoost, LightGBM |
-| **Cómo trabajo** | Uso IA para programar más rápido; la arquitectura, la revisión y las pruebas las hago yo |
 
 ---
 
@@ -24,8 +21,8 @@ Busco roles en datos, machine learning, IoT o desarrollo con Python, remotos o h
 
 En el Cubo de Innovación CHEC, un equipo interdisciplinario evaluó si los paneles solares integrados al edificio funcionan bien en el clima de Manizales y si el edificio sigue siendo confortable. Yo me encargué de la plataforma de datos.
 
-- Construí el gemelo digital del edificio: un dashboard que muestra en tiempo real temperatura, humedad, irradiancia y confort.
-- Desplegué la plataforma en un servidor de 4 GB de RAM con Docker: recepción de datos por MQTT cifrado, base de datos de series de tiempo y API.
+- Construí el gemelo digital del edificio, un dashboard con temperatura, humedad, irradiancia y confort en tiempo real.
+- Desplegué toda la plataforma con Docker en un servidor de 4 GB de RAM. Los datos llegan por MQTT cifrado, se guardan en una base de series de tiempo y se consultan por una API.
 - Calculé el confort térmico (ASHRAE 55), un sensor virtual de irradiancia y el rendimiento diario de los paneles.
 - Participé en el desarrollo de uno de los tres nodos de medición con ESP32.
 
@@ -34,10 +31,10 @@ En el Cubo de Innovación CHEC, un equipo interdisciplinario evaluó si los pane
 <details>
 <summary><b>Detalle técnico</b></summary>
 
-- **Ingesta:** worker asíncrono en Python que recibe los mensajes MQTT con TLS (Mosquitto), los valida con esquemas Pydantic y descarta valores físicamente imposibles antes de guardarlos.
-- **Almacenamiento:** PostgreSQL con TimescaleDB (hypertables particionadas por tiempo) para el histórico, y patrón Device Shadow en JSONB para tener siempre el último estado conocido de cada nodo, aunque se caiga la conexión.
-- **API y visualización:** FastAPI con WebSockets para el tiempo real; las series históricas se reducen con downsampling LTTB antes de enviarlas al dashboard, para no saturar el navegador.
-- **Restricciones del servidor:** todo corre en Docker Compose sobre 4 GB de RAM, con un watchdog que reinicia los servicios si fallan.
+- **Ingesta:** un worker asíncrono en Python recibe los mensajes MQTT con TLS (Mosquitto) y los valida con esquemas Pydantic. Los valores físicamente imposibles se descartan antes de guardarlos.
+- **Almacenamiento:** el histórico va en PostgreSQL con TimescaleDB (hypertables particionadas por tiempo). El último estado de cada nodo se guarda aparte, con el patrón Device Shadow en JSONB, así que el dashboard sigue mostrando datos aunque un nodo se desconecte.
+- **API y visualización:** FastAPI con WebSockets para el tiempo real. Las series históricas se reducen con downsampling LTTB antes de enviarlas al dashboard.
+- **Servidor:** todo corre en Docker Compose sobre 4 GB de RAM. Un watchdog reinicia los servicios cuando fallan.
 - **Cálculos:** temperatura radiante media según ISO 7726, PMV/PPD según ASHRAE 55-2023, irradiancia estimada desde iluminancia con el modelo de Ruiz et al. y Performance Ratio diario de la teja y la pérgola.
 
 </details>
@@ -52,12 +49,12 @@ En el Cubo de Innovación CHEC, un equipo interdisciplinario evaluó si los pane
 
 ### Pure Fruits · Ingeniero Electrónico · May 2026 – actual
 
-Sistema interno para una empresa de pulpas de fruta, que reúne en un solo lugar la producción, la trazabilidad de lotes y las ventas, y se mantiene sincronizado con su software contable. Versión 0.1, en pruebas.
+Sistema interno para una empresa de pulpas de fruta. Junta la producción, la trazabilidad de lotes y las ventas, y se sincroniza con el software contable. Está en la versión 0.1, en pruebas.
 
 - Registro de planta: bodega, procesos y empaque, con el rendimiento de cada fruta por proveedor.
-- Lotes con vencimiento automático y código QR para cumplir la trazabilidad que exige el INVIMA.
-- Sincronización en ambos sentidos con Alegra, para que inventario, clientes y proveedores coincidan en los dos sistemas.
-- Pronóstico de demanda por producto, comparando varios modelos para elegir el mejor de cada uno (en validación).
+- Lotes con vencimiento automático y código QR, como pide el INVIMA para la trazabilidad.
+- Sincronización en ambos sentidos con Alegra. Inventario, clientes y proveedores coinciden en los dos sistemas.
+- Pronóstico de demanda por producto. Comparo varios modelos y me quedo con el mejor para cada uno (todavía en validación).
 - Más de 500 pruebas automatizadas con integración continua.
 
 **Tecnologías:** Python · FastAPI · PostgreSQL · Docker · XGBoost / LightGBM · GitHub Actions
@@ -68,9 +65,9 @@ Sistema interno para una empresa de pulpas de fruta, que reúne en un solo lugar
 - **Backend:** API asíncrona en FastAPI con SQLAlchemy y PostgreSQL; migraciones versionadas con Alembic.
 - **Seguridad:** autenticación JWT con renovación de sesión, contraseñas con bcrypt y permisos por rol y por módulo para cada usuario.
 - **Planta:** bodega con consumo FIFO, procesos de despulpado, mezcla y cocción con rendimiento L/kg por fruta y proveedor, y conteo de empaque diario que genera un lote por producto.
-- **Integración con Alegra:** lectura programada de productos, clientes, proveedores y facturas, y envío de la producción como ajuste de inventario con reintento idempotente, para no duplicar movimientos si algo falla.
+- **Integración con Alegra:** lectura programada de productos, clientes, proveedores y facturas, y envío de la producción como ajuste de inventario. El envío tiene reintento idempotente, así un fallo no duplica movimientos.
 - **Pronóstico:** comparación por producto entre AutoARIMA, Croston, Prophet, XGBoost y LightGBM; se guarda el mejor de cada producto y la API lo sirve al panel de producción.
-- **Calidad:** más de 500 pruebas con pytest y un flujo de GitHub Actions que corre lint, pruebas y verifica que todas las migraciones suban y bajen limpias.
+- **Calidad:** más de 500 pruebas con pytest. GitHub Actions corre lint y pruebas, y revisa que todas las migraciones suban y bajen limpias.
 
 </details>
 
@@ -90,22 +87,22 @@ Sistema interno para una empresa de pulpas de fruta, que reúne en un solo lugar
 
 ### Desagregación de consumo eléctrico con deep learning (NILM)
 
-Saber cuánto consume cada electrodoméstico de una casa normalmente exige un sensor en cada enchufe. Este proyecto lo estima con una sola medición del medidor principal. Grupo de Investigación en Automática, UAM.
+Normalmente, saber cuánto consume cada electrodoméstico exige un sensor en cada enchufe. Este proyecto lo estima con una sola medición en el medidor principal. Lo hice en el Grupo de Investigación en Automática de la UAM.
 
-- Construí el pipeline de datos: más de un millón de mediciones a 1 Hz, con la potencia reactiva calculada a partir de armónicos y fases.
-- Entrené en PyTorch una red híbrida CNN-LSTM que estima 12 electrodomésticos a la vez, partiendo de un modelo base de una sola carga.
-- Logré un F1 entre 0,85 y 0,98 en 8 de las 12 cargas. Las cargas esporádicas, como el hervidor o la estufa, no se detectan por falta de datos: es la siguiente mejora.
+- Construí el pipeline de datos con más de un millón de mediciones a 1 Hz. La potencia reactiva la calculé a partir de armónicos y fases.
+- Entrené en PyTorch una red híbrida CNN-LSTM que estima 12 electrodomésticos a la vez. Empecé con un modelo base de una sola carga y lo fui extendiendo.
+- En 8 de las 12 cargas el F1 quedó entre 0,85 y 0,98. Las esporádicas, como el hervidor o la estufa, casi no aparecen en los datos y el modelo no las detecta. Eso es lo siguiente por mejorar.
 
-**Tecnologías:** Python · PyTorch · pandas · Parquet · Linux (entrenamiento remoto por SSH)
+**Tecnologías:** Python · PyTorch (CUDA) · pandas · Parquet · Linux (entrenamiento remoto por SSH)
 
 <details>
 <summary><b>Detalle técnico</b></summary>
 
 - **Datos:** dataset ECO (casa 02). ETL de las señales a 1 Hz, manejo de faltantes y cálculo de la potencia reactiva Q a partir de armónicos, fases y frecuencia. Entrada del modelo: ventanas de 30 pasos con 3 canales (P, Q, I).
-- **Pipeline *on-the-fly*:** la serie continua se guarda en Parquet y el DataLoader corta cada ventana durante el entrenamiento, sin duplicar datos en disco.
+- **Pipeline *on-the-fly*:** la serie continua queda en Parquet y el DataLoader corta cada ventana durante el entrenamiento. Así no se duplican datos en disco.
 - **Modelo:** partí de un baseline Seq2Point (CNN) para una sola carga y lo extendí a una red de dos ramas: una profunda (Conv1D → LSTM 120 → Conv1D 64 y 128 → MaxPool → Dense 120) para patrones locales, y una superficial (LSTM 30) para la vista global. Las dos se concatenan en una salida lineal multi-cabeza.
 - **Entrenamiento:** pérdida L1 (MAE), Adam, early stopping y particiones temporales sin solape; entrenado en GPU en un servidor remoto por SSH.
-- **Evaluación:** MAE en W por carga y F1 de detección encendido/apagado. La potencia reactiva redujo los falsos positivos. Las cargas raras necesitan ponderar la pérdida o aumentar los datos.
+- **Evaluación:** MAE en W por carga y F1 de detección encendido/apagado. Agregar la potencia reactiva redujo los falsos positivos. Para las cargas raras habría que ponderar la pérdida o conseguir más datos.
 - **Referencia:** la arquitectura se inspira en el esquema multi-salida LSTM-CNN de Belguermi et al. (2021), adaptado a ECO con 12 cargas.
 
 </details>
@@ -118,10 +115,10 @@ Saber cuánto consume cada electrodoméstico de una casa normalmente exige un se
 
 ### Inspección de calidad con visión artificial
 
-Proyecto final de Sistemas Inteligentes, en equipo de 4: una banda transportadora que revisa cajas con visión artificial y saca sola las defectuosas, en lugar de inspeccionarlas a mano.
+Proyecto final de Sistemas Inteligentes, en equipo de 4. Una banda transportadora revisa cajas con visión artificial y saca sola las defectuosas.
 
 - Programé los microcontroladores: el ESP32 que controla la banda y el servomotor, y la tarjeta Ameba donde corre el modelo de visión.
-- Hice el dashboard en Node-RED para operar la banda desde la pantalla: parada de emergencia, reanudar y nuevo lote.
+- Hice el dashboard en Node-RED para operar la banda desde la pantalla, con parada de emergencia, reanudar y nuevo lote.
 - Participé en la construcción del dataset de 1.200 imágenes y en el diseño y ensamble.
 - En operación logró 93,3 % de acierto en cajas buenas, 90 % en defectuosas y 100 % de expulsiones correctas.
 
@@ -133,7 +130,7 @@ Proyecto final de Sistemas Inteligentes, en equipo de 4: una banda transportador
 - **Visión:** modelo YOLOv4-tiny con 4 clases (correcta, mal cerrada, abierta y mal etiquetada) corriendo en una tarjeta Ameba AMB82-Mini; en validación obtuvo mAP de 99,8 % y F1 de 0,99. El entrenamiento lo hizo un compañero.
 - **Comunicación:** la Ameba envía cada detección por UART al ESP32, que decide si la caja se expulsa.
 - **Control:** el ESP32 maneja el motor de la banda y el servomotor expulsor, publica cada decisión por MQTT y recibe órdenes de parada y arranque desde Node-RED.
-- **Validación vs. operación:** la diferencia entre validación (99,8 %) y banda (90–93 %) viene del movimiento, el ángulo de entrada y la luz; la mejora sería entrenar con imágenes tomadas con la banda andando.
+- **Validación vs. operación:** en validación el modelo dio 99,8 %, pero en la banda bajó a 90–93 %. La diferencia viene del movimiento, el ángulo de entrada y la luz. Si lo repitiera, entrenaría con fotos tomadas con la banda andando.
 
 </details>
 
