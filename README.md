@@ -59,6 +59,8 @@ Sistema interno para una empresa de pulpas de fruta. Junta la producción, la tr
 - Pronóstico de demanda por producto. Comparo varios modelos y me quedo con el mejor para cada uno (todavía en validación).
 - Más de 500 pruebas automatizadas con integración continua.
 
+Lo más difícil no fue programar los módulos, sino que cada uno sirviera de verdad. Cada pantalla tenía que resolver algo concreto para los operarios de planta o para la administración, y no estar ahí solo para que el sistema se viera completo.
+
 **Tecnologías:** Python · FastAPI · PostgreSQL · Docker · XGBoost / LightGBM · GitHub Actions
 
 <details>
