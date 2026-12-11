@@ -88,6 +88,10 @@ Lo más difícil no fue programar los módulos, sino que cada uno sirviera de ve
 
 ![Lotes registrados con trazabilidad y QR](assets/pf-trazabilidad.png)
 
+**Ventas y metas:** avance de la meta del período con las facturas de Alegra, por vendedor (montos y nombres difuminados).
+
+![Ventas y metas del período](assets/pf-ventas.png)
+
 ---
 
 ## Proyectos
