@@ -31,6 +31,17 @@ En el Cubo de Innovación CHEC, un equipo interdisciplinario evaluó si los pane
 
 **Tecnologías:** Python · FastAPI · PostgreSQL / TimescaleDB · MQTT · Docker · ESP32
 
+<details>
+<summary><b>Detalle técnico</b></summary>
+
+- **Ingesta:** worker asíncrono en Python que recibe los mensajes MQTT con TLS (Mosquitto), los valida con esquemas Pydantic y descarta valores físicamente imposibles antes de guardarlos.
+- **Almacenamiento:** PostgreSQL con TimescaleDB (hypertables particionadas por tiempo) para el histórico, y patrón Device Shadow en JSONB para tener siempre el último estado conocido de cada nodo, aunque se caiga la conexión.
+- **API y visualización:** FastAPI con WebSockets para el tiempo real; las series históricas se reducen con downsampling LTTB antes de enviarlas al dashboard, para no saturar el navegador.
+- **Restricciones del servidor:** todo corre en Docker Compose sobre 4 GB de RAM, con un watchdog que reinicia los servicios si fallan.
+- **Cálculos:** temperatura radiante media según ISO 7726, PMV/PPD según ASHRAE 55-2023, irradiancia estimada desde iluminancia con el modelo de Ruiz et al. y Performance Ratio diario de la teja y la pérgola.
+
+</details>
+
 ![Arquitectura de la telemetría con procesamiento en el borde](assets/chec-arquitectura.png)
 
 ![Gemelo digital y monitoreo bioclimático del Cubo de Innovación CHEC](assets/chec-gemelo-digital.png)
@@ -50,6 +61,18 @@ Sistema interno para una empresa de pulpas de fruta, que reúne en un solo lugar
 - Más de 500 pruebas automatizadas con integración continua.
 
 **Tecnologías:** Python · FastAPI · PostgreSQL · Docker · XGBoost / LightGBM · GitHub Actions
+
+<details>
+<summary><b>Detalle técnico</b></summary>
+
+- **Backend:** API asíncrona en FastAPI con SQLAlchemy y PostgreSQL; migraciones versionadas con Alembic.
+- **Seguridad:** autenticación JWT con renovación de sesión, contraseñas con bcrypt y permisos por rol y por módulo para cada usuario.
+- **Planta:** bodega con consumo FIFO, procesos de despulpado, mezcla y cocción con rendimiento L/kg por fruta y proveedor, y conteo de empaque diario que genera un lote por producto.
+- **Integración con Alegra:** lectura programada de productos, clientes, proveedores y facturas, y envío de la producción como ajuste de inventario con reintento idempotente, para no duplicar movimientos si algo falla.
+- **Pronóstico:** comparación por producto entre AutoARIMA, Croston, Prophet, XGBoost y LightGBM; se guarda el mejor de cada producto y la API lo sirve al panel de producción.
+- **Calidad:** más de 500 pruebas con pytest y un flujo de GitHub Actions que corre lint, pruebas y verifica que todas las migraciones suban y bajen limpias.
+
+</details>
 
 ![Arquitectura del sistema de gestión de planta](assets/pf-arquitectura.png)
 
@@ -75,6 +98,18 @@ Saber cuánto consume cada electrodoméstico de una casa normalmente exige un se
 
 **Tecnologías:** Python · PyTorch · pandas · Parquet · Linux (entrenamiento remoto por SSH)
 
+<details>
+<summary><b>Detalle técnico</b></summary>
+
+- **Datos:** dataset ECO (casa 02). ETL de las señales a 1 Hz, manejo de faltantes y cálculo de la potencia reactiva Q a partir de armónicos, fases y frecuencia. Entrada del modelo: ventanas de 30 pasos con 3 canales (P, Q, I).
+- **Pipeline *on-the-fly*:** la serie continua se guarda en Parquet y el DataLoader corta cada ventana durante el entrenamiento, sin duplicar datos en disco.
+- **Modelo:** partí de un baseline Seq2Point (CNN) para una sola carga y lo extendí a una red de dos ramas: una profunda (Conv1D → LSTM 120 → Conv1D 64 y 128 → MaxPool → Dense 120) para patrones locales, y una superficial (LSTM 30) para la vista global. Las dos se concatenan en una salida lineal multi-cabeza.
+- **Entrenamiento:** pérdida L1 (MAE), Adam, early stopping y particiones temporales sin solape; entrenado en GPU en un servidor remoto por SSH.
+- **Evaluación:** MAE en W por carga y F1 de detección encendido/apagado. La potencia reactiva redujo los falsos positivos. Las cargas raras necesitan ponderar la pérdida o aumentar los datos.
+- **Referencia:** la arquitectura se inspira en el esquema multi-salida LSTM-CNN de Belguermi et al. (2021), adaptado a ECO con 12 cargas.
+
+</details>
+
 <img src="assets/nilm-modelo.png" alt="Pipeline, modelo HybridCNNLSTM y resultados por carga" width="100%">
 
 | Señales calculadas (P, Q, I) y cargas | Convergencia del entrenamiento |
@@ -91,6 +126,16 @@ Proyecto final de Sistemas Inteligentes, en equipo de 4: una banda transportador
 - En operación logró 93,3 % de acierto en cajas buenas, 90 % en defectuosas y 100 % de expulsiones correctas.
 
 **Tecnologías:** ESP32 · MQTT · Node-RED · visión por computador · Scrum
+
+<details>
+<summary><b>Detalle técnico</b></summary>
+
+- **Visión:** modelo de detección con 4 clases (correcta, mal cerrada, abierta y mal etiquetada) corriendo en el módulo de visión; en validación obtuvo mAP de 99,8 % y F1 de 0,99. El entrenamiento lo hizo un compañero.
+- **Comunicación:** el módulo de visión envía cada detección por UART al ESP32, que la combina con una votación ponderada en una ventana de tiempo antes de decidir, para que una lectura aislada no expulse una caja buena.
+- **Control:** el ESP32 maneja el motor de la banda y el servomotor expulsor, publica cada decisión por MQTT y recibe órdenes de parada y arranque desde Node-RED.
+- **Validación vs. operación:** la diferencia entre validación (99,8 %) y banda (90–93 %) viene del movimiento, el ángulo de entrada y la luz; la mejora sería entrenar con imágenes tomadas con la banda andando.
+
+</details>
 
 ▶ [Video del sistema funcionando](https://youtu.be/iVa3ljIcc8k) · [Prueba de sincronización y detección](https://youtu.be/cczYt9siA30)
 
