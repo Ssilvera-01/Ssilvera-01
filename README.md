@@ -1,32 +1,35 @@
 # Santiago Silvera Vallejo
 
-**Ingeniero Electrónico · Backend Python y datos · IoT · Machine Learning**
-Universidad Autónoma de Manizales (UAM) · Colombia · Disponible para trabajo remoto
+**Ingeniero Electrónico** · Datos, machine learning e IoT · Manizales, Colombia
 
-Construyo sistemas completos que llevan el dato desde el sensor o la fuente hasta un software en producción: APIs asíncronas, bases de datos de series de tiempo, despliegue con contenedores y modelos de machine learning servidos por API.
+Me gusta construir sistemas completos: tomar un dato desde un sensor o una base de datos y llevarlo hasta una herramienta que alguien usa todos los días.
 
-**Busco:** roles de backend Python, datos / machine learning o IoT, preferiblemente remotos-híbridos.
+Busco roles en datos, machine learning, IoT o desarrollo con Python, remotos o híbridos.
 
 ---
 
-## Stack
+## Herramientas
 
-| Nivel | Herramientas |
+| | |
 | :-- | :-- |
-| **Dominio** | Python, pandas, SQL, PostgreSQL, machine learning y deep learning (PyTorch, scikit-learn, Keras), series de tiempo, ETL, IoT (ESP32, lenguaje C, MQTT, Node-RED), Docker, Linux, FastAPI |
-| **Con experiencia en proyectos** | TimescaleDB, SQLAlchemy, Alembic, Vue 3, TypeScript, Apache ECharts, WebSockets, GitHub Actions, pytest, Caddy, XGBoost, LightGBM |
-| **Forma de trabajo** | Desarrollo asistido por IA (Claude Code): yo defino la arquitectura y reviso el código, y todo pasa por pruebas e integración continua |
+| **Uso con soltura** | Python, pandas, SQL y PostgreSQL, machine learning y deep learning (PyTorch, scikit-learn), IoT (ESP32, C, MQTT, Node-RED), Docker, Linux, FastAPI |
+| **He trabajado con** | TimescaleDB, Vue 3, TypeScript, GitHub Actions, XGBoost, LightGBM |
+| **Cómo trabajo** | Uso IA para programar más rápido; la arquitectura, la revisión y las pruebas las hago yo |
 
 ---
 
 ## Experiencia
 
-### CHEC (Grupo EPM) · Práctica empresarial · Ene – May 2026
-**Para qué:** evaluar si las tecnologías fotovoltaicas integradas a edificios funcionan en el clima de Manizales y si mantienen el confort de quienes usan el edificio. Participé como practicante de Ingeniería Electrónica en el equipo interdisciplinario del Cubo de Innovación CHEC. Mi aporte fue la plataforma de datos completa, desde la medición hasta la visualización:
-- Desarrollé el gemelo digital y el dashboard (Vue 3, Pinia, Apache ECharts), con actualización en tiempo real por WebSockets y patrón Device Shadow en PostgreSQL (JSONB).
-- Desplegué la plataforma en un servidor edge de 4 GB de RAM con Docker: ingesta asíncrona en Python desde MQTT con TLS, PostgreSQL + TimescaleDB, API en FastAPI, downsampling LTTB de las series históricas y watchdog para recuperación automática.
-- Desarrollé uno de los tres nodos de medición con ESP32 (temperatura, humedad, presión e iluminancia, con globo negro para temperatura radiante).
-- Hice el tratamiento y análisis de los datos: validación y limpieza, sensor virtual de irradiancia, confort térmico (PMV/PPD, ASHRAE 55) y Performance Ratio diario de los sistemas fotovoltaicos de teja y pérgola.
+### CHEC (Grupo EPM) · Práctica de Ingeniería Electrónica · Ene – May 2026
+
+En el Cubo de Innovación CHEC, un equipo interdisciplinario evaluó si los paneles solares integrados al edificio funcionan bien en el clima de Manizales y si el edificio sigue siendo confortable. Yo me encargué de la plataforma de datos.
+
+- Construí el gemelo digital del edificio: un dashboard que muestra en tiempo real temperatura, humedad, irradiancia y confort.
+- Desplegué la plataforma en un servidor de 4 GB de RAM con Docker: recepción de datos por MQTT cifrado, base de datos de series de tiempo y API.
+- Calculé el confort térmico (ASHRAE 55), un sensor virtual de irradiancia y el rendimiento diario de los paneles.
+- Participé en el desarrollo de uno de los tres nodos de medición con ESP32.
+
+**Tecnologías:** Python · FastAPI · PostgreSQL / TimescaleDB · MQTT · Docker · ESP32
 
 ![Arquitectura de la telemetría con procesamiento en el borde](assets/chec-arquitectura.png)
 
@@ -36,15 +39,17 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 | :--: | :--: |
 | ![Nodo de medición](assets/chec-nodo-esp32.jpg) | ![Eficiencia fotovoltaica](assets/chec-fotovoltaica.png) |
 
-### Pure Fruits · Desarrollador de software · May 2026 – actual
-**Para qué:** centralizar en un solo sistema la producción, la trazabilidad de lotes que exige el INVIMA y las ventas de una empresa colombiana de pulpas de fruta, sincronizado con su software contable. Versión 0.1, en etapa de pruebas antes de salir a producción.
-- Backend en FastAPI y PostgreSQL con autenticación JWT, roles y permisos por módulo para cada usuario.
-- Módulo de planta: bodega de fruta e insumos con consumo FIFO, procesos de despulpado, mezcla y cocción con rendimiento L/kg por fruta y proveedor, y conteo de empaque diario que genera los lotes.
-- Trazabilidad INVIMA: lote por producto con vencimiento automático, código QR y portal público del lote.
-- Sincronización bidireccional con el software contable Alegra por su API: el inventario, los precios, los clientes y los proveedores se leen de Alegra, y la producción registrada en planta se publica de vuelta como ajuste de inventario, con reintento idempotente.
-- Pronóstico de demanda por producto: comparación de modelos estadísticos y de machine learning (AutoARIMA, Croston, Prophet, XGBoost, LightGBM) para elegir el mejor de cada producto, y panel de producción que sugiere cuánto producir con semáforo de stock. Los modelos están en validación.
-- CRM, catálogo en PDF y dashboard de ventas con metas por vendedor.
-- Más de 500 pruebas automatizadas e integración continua con GitHub Actions.
+### Pure Fruits · Ingeniero Electrónico · May 2026 – actual
+
+Sistema interno para una empresa de pulpas de fruta, que reúne en un solo lugar la producción, la trazabilidad de lotes y las ventas, y se mantiene sincronizado con su software contable. Versión 0.1, en pruebas.
+
+- Registro de planta: bodega, procesos y empaque, con el rendimiento de cada fruta por proveedor.
+- Lotes con vencimiento automático y código QR para cumplir la trazabilidad que exige el INVIMA.
+- Sincronización en ambos sentidos con Alegra, para que inventario, clientes y proveedores coincidan en los dos sistemas.
+- Pronóstico de demanda por producto, comparando varios modelos para elegir el mejor de cada uno (en validación).
+- Más de 500 pruebas automatizadas con integración continua.
+
+**Tecnologías:** Python · FastAPI · PostgreSQL · Docker · XGBoost / LightGBM · GitHub Actions
 
 ![Arquitectura del sistema de gestión de planta](assets/pf-arquitectura.png)
 
@@ -60,27 +65,48 @@ Construyo sistemas completos que llevan el dato desde el sensor o la fuente hast
 
 ## Proyectos
 
-- **Desagregación de cargas eléctricas (NILM) con deep learning.** Proyecto de investigación del Grupo de Automática de la UAM. **Para qué:** saber cuánto consume cada aparato de una vivienda sin instalar un sensor en cada enchufe, a partir de la medición del medidor principal, como base para ahorrar energía. Red híbrida CNN-LSTM multi-salida en PyTorch que estima, a partir de la medición total de una vivienda, el consumo de 12 electrodomésticos a la vez (dataset ECO). Construí el pipeline completo: ETL de las señales a 1 Hz, cálculo de la potencia reactiva a partir de armónicos, fases y frecuencia, almacenamiento en Parquet y generación de ventanas *on-the-fly* durante el entrenamiento. Partí de un modelo base Seq2Point (CNN) para una sola carga y lo extendí a la arquitectura híbrida con dos ramas, una profunda (Conv1D + LSTM) para patrones locales y otra superficial (LSTM) para la vista global. Resultado: F1 entre 0,85 y 0,98 en 8 de las 12 cargas, con MAE de 2 a 4 W. Las cargas esporádicas (hervidor, estufa) no se detectan por desbalance de datos y quedan como línea de mejora.
+### Desagregación de consumo eléctrico con deep learning (NILM)
 
-  <img src="assets/nilm-modelo.png" alt="Pipeline, modelo HybridCNNLSTM y resultados por carga" width="100%">
+Saber cuánto consume cada electrodoméstico de una casa normalmente exige un sensor en cada enchufe. Este proyecto lo estima con una sola medición del medidor principal. Grupo de Investigación en Automática, UAM.
 
-  | Señales calculadas (P, Q, I) y cargas | Convergencia del entrenamiento |
-  | :--: | :--: |
-  | <img src="assets/nilm-senales.png" alt="Potencia activa, reactiva, corriente y consumo por electrodoméstico" width="400"> | <img src="assets/nilm-convergencia.png" alt="Curva de pérdida MAE de entrenamiento y validación" width="420"> |
+- Construí el pipeline de datos: más de un millón de mediciones a 1 Hz, con la potencia reactiva calculada a partir de armónicos y fases.
+- Entrené en PyTorch una red híbrida CNN-LSTM que estima 12 electrodomésticos a la vez, partiendo de un modelo base de una sola carga.
+- Logré un F1 entre 0,85 y 0,98 en 8 de las 12 cargas. Las cargas esporádicas, como el hervidor o la estufa, no se detectan por falta de datos: es la siguiente mejora.
 
-- **Inspección de calidad con visión artificial (capstone, equipo de 4).** **Para qué:** reemplazar la inspección manual de cajas en una línea de producción. Banda transportadora que clasifica cajas en línea con un modelo de visión y expulsa las defectuosas con un servomotor. Mi aporte: el código de los microcontroladores (ESP32 para el control de la banda, el servomotor y MQTT, y el módulo de visión que envía cada detección por UART), el dashboard en Node-RED con control de la banda desde la pantalla (parada de emergencia, reanudar, nuevo lote), la construcción del dataset propio de unas 1.200 imágenes en 4 clases, y parte del diseño y el ensamble. Resultado: mAP de 99,8 % y F1 de 0,99 en validación; en operación sobre la banda, 93,3 % de acierto en cajas buenas, 90 % en defectuosas y 100 % de expulsiones correctas. Desarrollado con Scrum en 8 sprints. ▶ [Video del sistema funcionando](https://youtu.be/iVa3ljIcc8k) · [prueba de sincronización y detección](https://youtu.be/cczYt9siA30)
+**Tecnologías:** Python · PyTorch · pandas · Parquet · Linux (entrenamiento remoto por SSH)
 
-  | Banda transportadora | Detección en línea |
-  | :--: | :--: |
-  | <img src="assets/vision-banda.jpg" alt="Banda transportadora" width="420"> | <img src="assets/vision-inferencia.jpg" alt="Detección de cajas mal cerrada y correcta" width="260"> |
+<img src="assets/nilm-modelo.png" alt="Pipeline, modelo HybridCNNLSTM y resultados por carga" width="100%">
 
-- **Ponencias de semillero: evaluación de confort térmico e irradiancia mediante IoT.** Presentada en el Encuentro Departamental de Semilleros de Investigación RREDSI Nodo Caldas (Manizales, mayo de 2026), de donde clasificó al XVI Encuentro Regional de Semilleros de Investigación RREDSI (Pereira, noviembre de 2026). Semillero de Energías Renovables, UAM.
+| Señales calculadas (P, Q, I) y cargas | Convergencia del entrenamiento |
+| :--: | :--: |
+| <img src="assets/nilm-senales.png" alt="Potencia activa, reactiva, corriente y consumo por electrodoméstico" width="400"> | <img src="assets/nilm-convergencia.png" alt="Curva de pérdida MAE de entrenamiento y validación" width="420"> |
+
+### Inspección de calidad con visión artificial
+
+Proyecto final de Sistemas Inteligentes, en equipo de 4: una banda transportadora que revisa cajas con visión artificial y saca sola las defectuosas, en lugar de inspeccionarlas a mano.
+
+- Programé los microcontroladores: el ESP32 que controla la banda y el servomotor, y el módulo de visión que envía cada detección.
+- Hice el dashboard en Node-RED para operar la banda desde la pantalla: parada de emergencia, reanudar y nuevo lote.
+- Participé en la construcción del dataset de 1.200 imágenes y en el diseño y ensamble.
+- En operación logró 93,3 % de acierto en cajas buenas, 90 % en defectuosas y 100 % de expulsiones correctas.
+
+**Tecnologías:** ESP32 · MQTT · Node-RED · visión por computador · Scrum
+
+▶ [Video del sistema funcionando](https://youtu.be/iVa3ljIcc8k) · [Prueba de sincronización y detección](https://youtu.be/cczYt9siA30)
+
+| Banda transportadora | Detección en línea |
+| :--: | :--: |
+| <img src="assets/vision-banda.jpg" alt="Banda transportadora" width="420"> | <img src="assets/vision-inferencia.jpg" alt="Detección de cajas mal cerrada y correcta" width="260"> |
+
+### Ponencia de semillero
+
+"Evaluación de confort térmico e irradiancia mediante IoT", presentada en el Encuentro Departamental de Semilleros RREDSI Nodo Caldas (Manizales, mayo de 2026), de donde clasificó al XVI Encuentro Regional RREDSI (Pereira, noviembre de 2026). Semillero de Energías Renovables, UAM.
 
 ---
 
 ## Formación
 
-- **Ingeniero Electrónico** · Universidad Autónoma de Manizales (UAM) · 2026
+- **Ingeniería Electrónica** · Universidad Autónoma de Manizales · 2026
 - **Idiomas:** español nativo · inglés B1 (MCER), certificado por la UAM
 
 ---
