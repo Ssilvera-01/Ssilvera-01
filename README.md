@@ -120,7 +120,7 @@ Saber cuánto consume cada electrodoméstico de una casa normalmente exige un se
 
 Proyecto final de Sistemas Inteligentes, en equipo de 4: una banda transportadora que revisa cajas con visión artificial y saca sola las defectuosas, en lugar de inspeccionarlas a mano.
 
-- Programé los microcontroladores: el ESP32 que controla la banda y el servomotor, y el módulo de visión que envía cada detección.
+- Programé los microcontroladores: el ESP32 que controla la banda y el servomotor, y la tarjeta Ameba donde corre el modelo de visión.
 - Hice el dashboard en Node-RED para operar la banda desde la pantalla: parada de emergencia, reanudar y nuevo lote.
 - Participé en la construcción del dataset de 1.200 imágenes y en el diseño y ensamble.
 - En operación logró 93,3 % de acierto en cajas buenas, 90 % en defectuosas y 100 % de expulsiones correctas.
@@ -130,8 +130,8 @@ Proyecto final de Sistemas Inteligentes, en equipo de 4: una banda transportador
 <details>
 <summary><b>Detalle técnico</b></summary>
 
-- **Visión:** modelo de detección con 4 clases (correcta, mal cerrada, abierta y mal etiquetada) corriendo en el módulo de visión; en validación obtuvo mAP de 99,8 % y F1 de 0,99. El entrenamiento lo hizo un compañero.
-- **Comunicación:** el módulo de visión envía cada detección por UART al ESP32, que la combina con una votación ponderada en una ventana de tiempo antes de decidir, para que una lectura aislada no expulse una caja buena.
+- **Visión:** modelo YOLOv4-tiny con 4 clases (correcta, mal cerrada, abierta y mal etiquetada) corriendo en una tarjeta Ameba AMB82-Mini; en validación obtuvo mAP de 99,8 % y F1 de 0,99. El entrenamiento lo hizo un compañero.
+- **Comunicación:** la Ameba envía cada detección por UART al ESP32, que la combina con una votación ponderada en una ventana de tiempo antes de decidir, para que una lectura aislada no expulse una caja buena.
 - **Control:** el ESP32 maneja el motor de la banda y el servomotor expulsor, publica cada decisión por MQTT y recibe órdenes de parada y arranque desde Node-RED.
 - **Validación vs. operación:** la diferencia entre validación (99,8 %) y banda (90–93 %) viene del movimiento, el ángulo de entrada y la luz; la mejora sería entrenar con imágenes tomadas con la banda andando.
 
